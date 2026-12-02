@@ -1,6 +1,6 @@
-
 import { useCart } from '../context/useCart'
 import { useState, useEffect } from 'react'
+import "../assets/styles/cart.css";
 
 function CartDrawer() {
   const {
@@ -97,7 +97,7 @@ function CartDrawer() {
                   )}
 
                   <strong>
-                    ${item.price.toFixed(2)}
+                    ₱{item.price.toFixed(2)}
                   </strong>
 
                 </div>
@@ -147,7 +147,7 @@ function CartDrawer() {
 
             <div className="cart-summary-row">
               <span>Subtotal</span>
-              <strong>${totalPrice.toFixed(2)}</strong>
+              <strong>₱{totalPrice.toFixed(2)}</strong>
             </div>
 
             <div className="cart-summary-row">
@@ -157,7 +157,7 @@ function CartDrawer() {
 
             <div className="cart-total">
               <span>Total</span>
-              <strong>${totalPrice.toFixed(2)}</strong>
+              <strong>₱{totalPrice.toFixed(2)}</strong>
             </div>
 
             <button

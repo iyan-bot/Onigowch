@@ -1,0 +1,218 @@
+/* ONIGIRI MASCOT */
+
+.mascot {
+  overflow: visible;
+  animation: mascot-bob 2.4s ease-in-out infinite;
+}
+
+.mascot-face {
+  position: relative;
+  width: 170px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: initial;
+  filter: none;
+}
+
+.mascot-body {
+  position: absolute;
+  left: 15px;
+  bottom: 8px;
+  width: 140px;
+  height: 158px;
+  background: #171914;
+  clip-path: path("M 70 2 C 92 2 111 35 126 72 C 139 104 139 131 127 145 C 116 157 93 158 70 158 C 47 158 24 157 13 145 C 1 131 1 104 14 72 C 29 35 48 2 70 2 Z");
+  transform: rotate(1deg);
+}
+
+.mascot-body::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: #fffef5;
+  clip-path: path("M 65 2 C 85 2 104 32 117 67 C 128 96 128 120 118 132 C 108 143 86 144 65 144 C 44 144 22 143 12 132 C 2 120 2 96 13 67 C 26 32 45 2 65 2 Z");
+  pointer-events: none;
+}
+
+.mascot-nori {
+  position: absolute;
+  width: 76px;
+  height: 48px;
+  left: 28px;
+  bottom: 1px;
+  background: #171914;
+  border-radius: 7px 7px 10px 10px;
+}
+
+.mascot-nori::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 10px;
+  height: 50px;
+  background: #14752c;
+  border-radius: 2px;
+}
+
+.mascot-eye {
+  position: absolute;
+  top: 62px;
+  width: 8px;
+  height: 12px;
+  background: #171914;
+  border-radius: 50%;
+}
+
+.mascot-eye.left {
+  left: 39px;
+}
+
+.mascot-eye.right {
+  right: 39px;
+}
+
+.mascot-blush {
+  position: absolute;
+  top: 79px;
+  width: 15px;
+  height: 8px;
+  background: #f28c7e;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.mascot-blush.left {
+  left: 22px;
+}
+
+.mascot-blush.right {
+  right: 22px;
+}
+
+.mascot-mouth {
+  position: absolute;
+  top: 77px;
+  left: 63px;
+  width: 16px;
+  height: 9px;
+  border-bottom: 4px solid #171914;
+  border-radius: 0 0 50% 50%;
+}
+
+.mascot-arm {
+  position: absolute;
+  top: 94px;
+  width: 19px;
+  height: 29px;
+  border: 4px solid #171914;
+  background: #fffef5;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.mascot-arm.left {
+  left: 4px;
+  transform: rotate(-35deg);
+}
+
+.mascot-arm.right {
+  right: 4px;
+  transform: rotate(35deg);
+}
+
+.mascot-foot {
+  position: absolute;
+  bottom: 0;
+  width: 25px;
+  height: 13px;
+  background: #f28c7e;
+  border: 4px solid #171914;
+  border-radius: 50%;
+}
+
+.mascot-foot.left {
+  left: 48px;
+}
+
+.mascot-foot.right {
+  right: 48px;
+}
+
+.mascot.happy .mascot-face,
+.mascot.ouch .mascot-face,
+.mascot.love .mascot-face,
+.mascot.pleading .mascot-face {
+  animation: mascot-headpat 0.45s ease;
+}
+
+.mascot.ouch .mascot-eye {
+  height: 4px;
+  border-radius: 4px;
+  transform: rotate(-12deg);
+}
+
+.mascot.ouch .mascot-mouth {
+  top: 74px;
+  height: 12px;
+  border: 3px solid #171914;
+  border-radius: 50%;
+}
+
+.mascot.love .mascot-eye {
+  top: 60px;
+  width: 12px;
+  height: 12px;
+  background: #f28c7e;
+  transform: rotate(45deg);
+}
+
+.mascot.love .mascot-eye::before,
+.mascot.love .mascot-eye::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #f28c7e;
+  border-radius: 50%;
+}
+
+.mascot.love .mascot-eye::before {
+  top: -6px;
+  left: 0;
+}
+
+.mascot.love .mascot-eye::after {
+  left: -6px;
+  top: 0;
+}
+
+.mascot.pleading .mascot-eye {
+  top: 62px;
+  width: 9px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+@keyframes mascot-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mascot-headpat {
+  0%, 100% {
+    transform: rotate(0) scale(1);
+  }
+  35% {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  70% {
+    transform: rotate(6deg) scale(1.02);
+  }
+}

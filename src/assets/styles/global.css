@@ -1,0 +1,31 @@
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #f8efdf; 
+  background-image: url('/images/onigowch-bg.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.hero,
+.hero > * {
+  min-width: 0;
+}
+
+.hero img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

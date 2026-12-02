@@ -1,6 +1,38 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import "../assets/styles/mascot.css";
+import "../assets/styles/hero.css";
+const reactions = [
+  {
+    message: '"Tap me for a crispy crunch! 🍙✨"',
+    mood: 'Ready to Roll!',
+    face: 'happy',
+  },
+  {
+    message: '"Owch! That spicy tuna filling is fire! 🔥"',
+    mood: 'Feeling Spicy!',
+    face: 'ouch',
+  },
+  {
+    message: '"100% warm rice, 0% soggy seaweed! 🌿"',
+    mood: 'So Fluffy!',
+    face: 'love',
+  },
+  {
+    message: '"Best fuel for trains, classes & late nights! 🚆"',
+    mood: 'Hyped & Hungry!',
+    face: 'pleading',
+  },
+]
 
 function Hero() {
+  const [reactionIndex, setReactionIndex] = useState(0)
+  const reaction = reactions[reactionIndex]
+
+  function handleHeadpat() {
+    setReactionIndex((current) => (current + 1) % reactions.length)
+  }
+
   return (
     <section className="hero" id="home">
       <div className="hero-content">
@@ -45,21 +77,38 @@ function Hero() {
       </div>
 
       <div className="mascot-card">
-        <div className="mascot-message">
-          "Tap me for a crispy crunch! 🍙✨"
+        <div className="mascot-message" aria-live="polite">
+          {reaction.message}
         </div>
 
-        <div className="mascot">
+        <div className={`mascot ${reaction.face}`} key={reactionIndex}>
           <div className="mascot-sparkle">✦</div>
-          <div className="mascot-face">🍙</div>
+
+          <div className="mascot-face">
+            <div className="mascot-body">
+              <div className="mascot-blush left" />
+              <div className="mascot-blush right" />
+              <div className="mascot-eye left" />
+              <div className="mascot-eye right" />
+              <div className="mascot-mouth" />
+              <div className="mascot-nori" />
+            </div>
+            <div className="mascot-arm left" />
+            <div className="mascot-arm right" />
+            <div className="mascot-foot left" />
+            <div className="mascot-foot right" />
+          </div>
+
           <div className="mascot-sparkle right">✦</div>
         </div>
 
         <div className="mascot-footer">
           <span>
-            Mascot Mood: <strong>Ready to Roll!</strong>
+            Mascot Mood: <strong>{reaction.mood}</strong>
           </span>
-          <button>Give Headpat 👋</button>
+          <button type="button" onClick={handleHeadpat}>
+            Give Headpat 👋
+          </button>
         </div>
       </div>
     </section>

@@ -1,18 +1,11 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   font-family: 'Nunito', sans-serif;
   color: #171916;
-  background: #fffefa;
+  background: transparent;
 
-  --cream: #fffefa;
-  --light-cream: #faf6ed;
-  --coral: #fa634f;
-  --green: #43864e;
-  --yellow: #ffcf4f;
-  --black: #171916;
-  --border: #24251f;
+
 }
 
 * {
@@ -27,7 +20,7 @@ html {
 
 body {
   min-width: 320px;
-  background: var(--cream);
+  background: transparent;
 }
 
 button, input, textarea, select {

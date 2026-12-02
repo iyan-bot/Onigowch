@@ -8,8 +8,6 @@ import CartDrawer from './components/CartDrawer'
 import Reviews from './pages/Reviews'
 import OurStory from './pages/OurStory'
 
-import './App.css'
-
 function App() {
   return (
     <CartProvider>
